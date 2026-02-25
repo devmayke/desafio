@@ -1,4 +1,6 @@
 import Express from 'express'   
+import PokerFaceRouter from './joke/routes/PokerFaceRouter'
+import {  MakePokerFaceRouter } from './joke/factory/MakePokerFaceRouter'
 
 
 
@@ -12,11 +14,18 @@ class Server{
     }
 
     public start(port: number): void{
-        this.app.listen(port)
+        this.routes()
+        this.listen(port)
+    }
+
+    private routes(){
+        console.log("[Server] configurando rotas...")    
+        this.app.use("/api", MakePokerFaceRouter())
+
     }
 
 
-    public listen(port: number): void {
+    private listen(port: number): void {
         this.app.listen(port, () => {
             console.log(`[Server] iniciado na porta ${port}`)
         })

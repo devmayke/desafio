@@ -7,7 +7,9 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "tsc && node backend/dist/app.js",
+    "dev": "ts-node-dev --respawn --transpile-only backend/app.ts"
   },
   "dependencies": {
     "@types/express": "^5.0.6",
@@ -15,5 +17,8 @@
     "jsonwebtoken": "^9.0.3",
     "prisma": "^7.4.1",
     "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "ts-node-dev": "^2.0.0"
   }
 }

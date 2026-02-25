@@ -1,4 +1,4 @@
 import  Server  from "./server";
 
 
-Server.listen(3000)
+Server.start(3000)
