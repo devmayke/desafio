@@ -10,6 +10,7 @@ export function MakePokerFaceRouter(): Router {
     const repository = new PokerFaceRepository(db)
     const service = new PokerFaceService(repository)
     const controller = new PokerFaceController(service)
-    const { router } = new PokerFaceRouter(controller)
+    const router = new PokerFaceRouter(controller).routes("poker-face")
+
     return router
 }   

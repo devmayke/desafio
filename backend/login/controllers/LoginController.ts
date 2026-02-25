@@ -19,7 +19,7 @@ export class LoginController implements IController {
             return response.json(user)
         } catch (error) {
             console.error('Error in LoginController:', error)
-            return response.status(500).json({ error: 'Erro ao obter a piada' })
+            return response.status(500).json({ error: 'Erro ao realizar login' })
         }
     }
 }   

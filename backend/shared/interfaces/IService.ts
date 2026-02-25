@@ -1,5 +1,3 @@
-import { User } from "@prisma/client";
-
-export interface IService{
-    execute(data?: any): Promise<User | null>
+export interface IService<T = any> {
+    execute(data?: any): Promise<T>
 }

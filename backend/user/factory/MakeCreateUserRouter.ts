@@ -12,6 +12,6 @@ export function MakeCreateUserRouter():Router {
     const repository = new UserRepository(db)
     const service = new UserService(repository)
     const controller = new CreateUserController(service)
-    const {router} = new UserRouter(controller)
+    const router = new UserRouter(controller).createUser()
     return router
 }   

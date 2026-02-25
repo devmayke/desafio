@@ -7,11 +7,10 @@ export class PokerFaceRouter{
 
     constructor(private controller:IController){
         this.router = Router()
-        this.routes()
      }
 
-    routes(): Router{
-        this.router.get("/poker-face", ExpressAdapter(this.controller))
+    routes(route:string): Router{
+        this.router.get(`/${route}`, ExpressAdapter(this.controller))
         return this.router
     }
 }

@@ -1,7 +1,10 @@
 import Express from 'express'   
 import {  MakePokerFaceRouter } from './joke/factory/MakePokerFaceRouter'
 import { MakeLoginRouter } from './login/factory/MakeLoginRouter'
-import { MakeCreateUserRouter } from './user/factory/MakeUserRouter'
+import { MakeCreateUserRouter } from './user/factory/MakeCreateUserRouter'
+import { MakeListUserRouter } from './user/factory/MakeListUserRouter'
+import { MakeUpdateUserRouter } from './user/factory/MakeUpdateUserRouter'
+import { MakeDeleteUserRouter } from './user/factory/MakeDeleteUserRouter'
 
 
 class Server{
@@ -23,7 +26,9 @@ class Server{
         this.app.use("/api", MakePokerFaceRouter())
         this.app.use("/api", MakeLoginRouter())
         this.app.use("/api", MakeCreateUserRouter())
-
+        this.app.use("/api", MakeListUserRouter())
+        this.app.use("/api", MakeUpdateUserRouter())
+        this.app.use("/api", MakeDeleteUserRouter())
     }
 
 

@@ -1,3 +1,3 @@
-export interface IRepository{
+export interface IJokeRepository {
     getJoke(): Promise<string>
 }
