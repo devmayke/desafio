@@ -12,13 +12,17 @@
     "dev": "ts-node-dev --respawn --transpile-only backend/app.ts"
   },
   "dependencies": {
+    "@google-cloud/translate": "^9.3.0",
     "@prisma/adapter-pg": "^7.4.1",
     "@prisma/client": "^7.4.1",
     "@types/express": "^5.0.6",
+    "@types/google-translate-api": "^2.3.5",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "express": "^5.2.1",
+    "google-translate-api": "^2.3.0",
     "jsonwebtoken": "^9.0.3",
+    "libretranslate": "^1.0.1",
     "pg": "^8.19.0",
     "typescript": "^5.9.3",
     "zod": "^4.3.6"

@@ -13,7 +13,7 @@ const fetchJoke = async () => {
   loading.value = true;
   try {
     const response = await axios.get('http://localhost:3000/api/poker-face');
-    joke.value = response.data;
+    joke.value = response.data.joke;
     showModal.value = true;
   } catch (error) {
     console.error('Error fetching joke:', error);
