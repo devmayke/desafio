@@ -1,5 +1,6 @@
 import Express from 'express'   
 import {  MakePokerFaceRouter } from './joke/factory/MakePokerFaceRouter'
+import { MakeLoginRouter } from './login/factory/MakeLoginRouter'
 
 
 class Server{
@@ -19,6 +20,7 @@ class Server{
     private routes(){
         console.log("[Server] configurando rotas...")    
         this.app.use("/api", MakePokerFaceRouter())
+        this.app.use("/api", MakeLoginRouter())
 
     }
 

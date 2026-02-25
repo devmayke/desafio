@@ -12,7 +12,7 @@ export class LoginRouter{
      }
 
     routes(): Router{
-        this.router.get("/poker-face", ExpressAdapter(this.controller))
+        this.router.post("/login", ExpressAdapter(this.controller))
         return this.router
     }
 }
