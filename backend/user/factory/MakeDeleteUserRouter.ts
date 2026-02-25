@@ -6,11 +6,14 @@ import { DeleteUserController } from "../controllers/DeleteUserController"
 import { DeleteUserService } from "../services/DeleteUserService"
 
 
-export function MakeDeleteUserRouter():Router {
+import { AuthMiddleware } from "../../shared/middlewares/AuthMiddleware"
+
+export function MakeDeleteUserRouter(): Router {
     const db = PrismaConnector()
     const repository = new UserRepository(db)
     const service = new DeleteUserService(repository)
     const controller = new DeleteUserController(service)
-    const router = new UserRouter(controller).deleteUser()
+    const authMiddleware = new AuthMiddleware()
+    const router = new UserRouter(controller, authMiddleware.handle).deleteUser()
     return router
 }

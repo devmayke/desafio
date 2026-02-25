@@ -7,11 +7,14 @@ import { PrismaConnector } from "../../infra/db/PrismaConnector"
 import UserRouter from "../routes/UserRouter"
 
 
+import { AuthMiddleware } from "../../shared/middlewares/AuthMiddleware"
+
 export function MakeUpdateUserRouter(): Router {
     const db = PrismaConnector()
     const repository = new UserRepository(db)
     const service = new UpdateUserService(repository)
     const controller = new UpdateUserController(service)
-    const router = new UserRouter(controller).updateUser()
+    const authMiddleware = new AuthMiddleware()
+    const router = new UserRouter(controller, authMiddleware.handle).updateUser()
     return router
 }

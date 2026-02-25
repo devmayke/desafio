@@ -38,7 +38,7 @@ describe('LoginService', () => {
 
         expect(loginRepositoryMock.findUser).toHaveBeenCalledWith(loginData);
         expect(HashService.prototype.compare).toHaveBeenCalledWith(loginData.password, mockUser.password);
-        expect(result).toEqual(mockUser);
+        expect(result).toEqual({ user: mockUser, token: expect.any(String) });
     });
 
     it('should return null if user is not found', async () => {
