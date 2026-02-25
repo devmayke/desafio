@@ -1,6 +1,6 @@
 import { Router } from "express"
 import { ExpressAdapter } from "../adapters/ExpressAdapter"
-import { IController } from "../interfaces/IController"
+import { IController } from "../../shared/interfaces/IController"
 
 export class PokerFaceRouter{
     router: Router

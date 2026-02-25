@@ -1,7 +1,5 @@
 import Express from 'express'   
-import PokerFaceRouter from './joke/routes/PokerFaceRouter'
 import {  MakePokerFaceRouter } from './joke/factory/MakePokerFaceRouter'
-
 
 
 class Server{

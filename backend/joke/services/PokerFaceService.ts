@@ -1,5 +1,5 @@
-import { IRepository } from "../interfaces/IRepository"
-import { IService } from "../interfaces/IService"
+import { IRepository } from "../../shared/interfaces/IRepository"
+import { IService } from "../../shared/interfaces/IService"
 
 export class PokerFaceService implements IService {
     constructor(private repository: IRepository) {

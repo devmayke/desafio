@@ -1,5 +1,5 @@
-import { IController } from "../interfaces/IController"
-import { IService } from "../interfaces/IService"
+import { IController } from "../../shared/interfaces/IController"
+import { IService } from "../../shared/interfaces/IService"
 
 export class PokerFaceController implements IController {
     private service: IService
