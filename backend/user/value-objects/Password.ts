@@ -1,6 +1,6 @@
 import zod from "zod";
 
-const PasswordSchema = zod.string().min(8, 'Password must be at least 8 characters long').max(100, 'Password cannot be longer than 100 characters');
+const PasswordSchema = zod.string().min(8, 'A senha deve ter no mínimo 8 caracteres').max(100, 'A senha não pode ultrapassar 100 caracteres');
 
 export class Password {
     private readonly value: string;

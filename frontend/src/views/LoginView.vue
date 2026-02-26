@@ -15,6 +15,11 @@ const isRegisterMode = ref(false);
 
 const isPasswordValid = computed(() => password.value.length >= 8);
 
+const passwordRules = [
+  (v: string) => !!v || 'A senha é obrigatória',
+  (v: string) => (v && v.length >= 8) || 'A senha deve ter no mínimo 8 caracteres',
+];
+
 const handleSubmit = async () => {
   if (isRegisterMode.value && !isPasswordValid.value) {
     errorMessage.value = 'A senha deve ter no mínimo 8 caracteres';
@@ -90,7 +95,9 @@ const toggleMode = () => {
                 type="password"
                 variant="outlined"
                 class="mb-2"
-                :error-messages="isRegisterMode && password && !isPasswordValid ? ['Mínimo 8 caracteres'] : []"
+                :persistent-hint="isRegisterMode"
+                :hint="isRegisterMode ? 'Mínimo de 8 caracteres' : ''"
+                :rules="isRegisterMode ? passwordRules : []"
                 required
               ></v-text-field>
 

@@ -17,7 +17,8 @@ export class UserService implements IService<User | null> {
         if (existingUser) {
             throw new Error("User with this email already exists")
         }
-        const hashedPassword = await new HashService().hash(password)
+        const validPassword = new Password(password)
+        const hashedPassword = await new HashService().hash(validPassword.getValue())
         const userEntity = new UserEntity(0, new Name(name), new Email(email), new Password(hashedPassword))
         delete userEntity.id
         const user = await this.repository.createUser(userEntity)

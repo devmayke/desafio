@@ -38,7 +38,7 @@ Este é um projeto full-stack que apresenta um emoji interativo que reage ao hum
 | **Total** | | **7 horas** |
 
 
-**Tempo total real: em torno de 10h**
+**Tempo total real: em torno de 11h**
 
 
 
@@ -50,11 +50,11 @@ Este é um projeto full-stack que apresenta um emoji interativo que reage ao hum
 
 ### Comandos'
 
-Forma principal:
+   Forma principal:
    ```bash
-    docker run devmayke/desafio:1.0.0
+    docker run -d devmayke/desafio:1.0.1
    ```
-Acessar o link https://desafio.devmayke.com
+Aguardar uns segundinhos e acessar o link https://desafio.devmayke.com
 
 
 Outras formas:   
@@ -64,7 +64,7 @@ Outras formas:
    ```bash
    docker compose up -d --build
    ```
-3. O frontend estará disponível em `http://localhost` ou em `https://desafio.devmayke.com` e o backend em `http://localhost:3000`.
+3. Aguardar uns segundinhos, o frontend estará disponível em `http://localhost` ou em `https://desafio.devmayke.com` e o backend em `http://localhost:3000`.
 
 Como parar os containers:
 

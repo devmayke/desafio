@@ -1,5 +1,8 @@
 import { UpdateUserService } from '../../user/services/UpdateUserService';
 import { IUserRepository } from '../../user/interfaces/IRepository';
+import { HashService } from '../../shared/HashService';
+
+jest.mock('../../shared/HashService');
 
 describe('UpdateUserService', () => {
     let updateUserService: UpdateUserService;
@@ -25,20 +28,24 @@ describe('UpdateUserService', () => {
             password: 'newpassword123',
         };
 
+        const mockHashedPassword = 'hashedNewPassword123';
+        (HashService.prototype.hash as jest.Mock).mockResolvedValue(mockHashedPassword);
+
         const mockUpdatedUser = {
             id: 1,
             uuid: 'some-uuid',
             name: 'John Updated',
             email: 'john.updated@example.com',
-            password: 'newpassword123',
+            password: mockHashedPassword,
             createdAt: new Date(),
             updatedAt: new Date(),
         };
 
-        userRepositoryMock.updateUser.mockResolvedValue(mockUpdatedUser);
+        userRepositoryMock.updateUser.mockResolvedValue(mockUpdatedUser as any);
 
         const result = await updateUserService.execute(updateData);
 
+        expect(HashService.prototype.hash).toHaveBeenCalledWith(updateData.password);
         expect(userRepositoryMock.updateUser).toHaveBeenCalled();
         expect(result).toEqual(mockUpdatedUser);
     });
