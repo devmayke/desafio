@@ -6,27 +6,35 @@ set -e
 echo "Starting Application Entrypoint..."
 
 # 1. Initialize and Start PostgreSQL
-echo "Starting PostgreSQL..."
+echo "Configuring PostgreSQL environment..."
+# Ensure the runtime directory for the Unix socket exists
+mkdir -p /var/run/postgresql
+chown -R postgres:postgres /var/run/postgresql
+
+echo "Setting data directory permissions..."
 mkdir -p /var/lib/postgresql/data
 chown -R postgres:postgres /var/lib/postgresql/data
 chmod 700 /var/lib/postgresql/data
 
 if [ -z "$(ls -A /var/lib/postgresql/data)" ]; then
     echo "Initializing database..."
-    su - postgres -c "/usr/lib/postgresql/15/bin/initdb -D /var/lib/postgresql/data"
+    su postgres -c "/usr/lib/postgresql/15/bin/initdb -D /var/lib/postgresql/data"
     
     # Start temporary server to create user/db
-    su - postgres -c "/usr/lib/postgresql/15/bin/pg_ctl -D /var/lib/postgresql/data -l /var/lib/postgresql/logfile start"
+    echo "Starting temporary PostgreSQL instance..."
+    su postgres -c "/usr/lib/postgresql/15/bin/pg_ctl -D /var/lib/postgresql/data -l /var/lib/postgresql/logfile start"
     
     echo "Creating user and database..."
-    su - postgres -c "psql --command \"CREATE USER $POSTGRES_USER WITH SUPERUSER PASSWORD '$POSTGRES_PASSWORD';\""
-    su - postgres -c "psql --command \"CREATE DATABASE $POSTGRES_DB OWNER $POSTGRES_USER;\""
+    su postgres -c "psql --command \"CREATE USER $POSTGRES_USER WITH SUPERUSER PASSWORD '$POSTGRES_PASSWORD';\""
+    su postgres -c "psql --command \"CREATE DATABASE $POSTGRES_DB OWNER $POSTGRES_USER;\""
     
-    su - postgres -c "/usr/lib/postgresql/15/bin/pg_ctl -D /var/lib/postgresql/data stop"
+    echo "Stopping temporary instance..."
+    su postgres -c "/usr/lib/postgresql/15/bin/pg_ctl -D /var/lib/postgresql/data stop"
 fi
 
-# Run Postgres in background
-su - postgres -c "/usr/lib/postgresql/15/bin/postgres -D /var/lib/postgresql/data" &
+echo "Starting PostgreSQL in the background..."
+# Run Postgres and redirect output to the container logs
+su postgres -c "/usr/lib/postgresql/15/bin/postgres -D /var/lib/postgresql/data" 2>&1 &
 
 # 2. Start LibreTranslate in background
 echo "Starting LibreTranslate (this may take a while to download models)..."

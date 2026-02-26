@@ -34,7 +34,7 @@ Este é um projeto full-stack que apresenta um emoji interativo que reage ao hum
 | :--- | :--- | :--- |
 | **Backend** | Setup, API de Usuários/Login e Joke Service | 2h |
 || **Frontend** | Setup Vue, Router, Pinia e Base Vuetify | 4h |
-| **Testes** | Cobertura de testes unitários no backend | 1h |
+| **Testes** | Cobertura de testes no backend | 1h |
 | **Total** | | **7 horas** |
 
 
@@ -52,20 +52,25 @@ Este é um projeto full-stack que apresenta um emoji interativo que reage ao hum
 
 Forma principal:
    ```bash
-    docker run  devmayke/desafio:1.0.0
+    docker run devmayke/desafio:1.0.0
    ```
 Acessar o link https://desafio.devmayke.com
 
 
 Outras formas:   
 
-1. Clone o repositório e acesse a pasta do projeto.
+   1. Clone o repositório e acesse a pasta do projeto.
 2. Inicie tudo com apenas um comando:
    ```bash
-   docker-compose up -d --build
+   docker compose up -d --build
    ```
-3. O frontend estará disponível em `http://localhost` e o backend em `http://localhost:3000`.
+3. O frontend estará disponível em `http://localhost` ou em `https://desafio.devmayke.com` e o backend em `http://localhost:3000`.
 
+Como parar os containers:
+
+   ```bash
+   docker compose down
+   ```
 
 
 
@@ -82,14 +87,14 @@ npm test
 
 ## Sobre as decisões técnicas
 
-1. **Backend**: 
-   -  Implementei com node.js e  express por já ter familiaridade com o framework e por ser uma escolha comum para projetos em node.js.
+   **Backend**: 
+   -  Implementei com node.js e express por já ter familiaridade com o framework e por ser uma escolha comum para projetos em node.js.
    -  Utilizei typescript para garantir a segurança e a manutenibilidade do código.
-   -  Utilizei prisma para o gerenciamento do banco de dados por dar mais segurança, facilidade de criação, regeneração e mudança de banco de dados, geração demigrations, etc.
+   -  Utilizei prisma para o gerenciamento do banco de dados por dar mais segurança, facilidade de criação, regeneração, mudanças de banco de dados(inclusive com versionamento, mas não neste projeto), geração de migrations, etc.
 
-   **Uso de IA**: Utilizei IA para auxiliar na criação de testes unitários e de integração e de partes do código(auto complete), principalmente com VUE, tecnologia que eu nunca tinha trabalhado antes, mas sempre revisando e adaptando o código gerado para garantir a qualidade e a segurança do código.
+   **Uso de IA**: Como não havia restrição de uso de IA no desafio, é importante informar que utilizei IA para auxiliar na criação de testes unitários e de integração e de partes do código(auto complete), principalmente com VUE, tecnologia que eu nunca tinha trabalhado antes, e claro, sempre revisando e adaptando o código gerado para garantir a qualidade e a segurança do código.
 
-   ## Considerações finais
+## Considerações finais
    - O projeto foi desenvolvido com o intuito de demonstrar conhecimento em diversas tecnologias e boas práticas de desenvolvimento de software, embora esteja longe do rigor e cuidado que eu teria em um projeto real. A intenção foi demonstrar capacidade de entrega com qualidade, considerando o tempo de entrega. Desacoplei bastante o código, utilizei cos conceitos clássicos/tradicionais de se trabalhar em camadas, criei testes, utilizei boas práticas de desenvolvimento de software, etc...mas ainda haveria muito a ser feito para chegar no nível de qualidade que eu gostaria. Poderia ir bem mais afundo, usando DDD e estruturas de pastas e arquivos mais organizadas, mais orientadas a domínio, mas seria desnecessário para o escopo do desafio.
    
    

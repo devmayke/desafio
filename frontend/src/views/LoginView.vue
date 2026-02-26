@@ -49,7 +49,7 @@ const toggleMode = () => {
 
 <template>
   <v-container class="fill-height login-view" fluid>
-    <v-row align="center" justify="center" class="ma-0">
+    <v-row align="center" justify="center" class="ma-0 fill-height">
       <v-col cols="12" sm="8" md="4" lg="3">
         <v-card class="elevation-24 rounded-xl overflow-hidden auth-card">
           <v-toolbar color="primary" class="px-4">

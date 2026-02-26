@@ -31,7 +31,13 @@ RUN apt-get update && apt-get install -y \
     python3-venv \
     curl \
     gnupg \
+    locales \
+    && sed -i '/en_US.UTF-8/s/^# //' /etc/locale.gen && locale-gen \
     && rm -rf /var/lib/apt/lists/*
+
+ENV LANG=en_US.UTF-8
+ENV LANGUAGE=en_US:en
+ENV LC_ALL=en_US.UTF-8
 
 
 RUN mkdir -p --mode=0755 /usr/share/keyrings && \
