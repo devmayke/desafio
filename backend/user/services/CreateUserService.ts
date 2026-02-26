@@ -17,11 +17,22 @@ export class UserService implements IService<User | null> {
         if (existingUser) {
             throw new Error("User with this email already exists")
         }
+
+        // 1. Validate raw inputs using value objects
+        const validName = new Name(name)
+        const validEmail = new Email(email)
         const validPassword = new Password(password)
+
+        // 2. Map to entity (with unhashed password for now? No, the entity takes the final strings)
+        // Let's refine the entity to take strings and handle validation internally or via builder
+        // For now, let's just hash and use the strings
         const hashedPassword = await new HashService().hash(validPassword.getValue())
-        const userEntity = new UserEntity(0, new Name(name), new Email(email), new Password(hashedPassword))
-        delete userEntity.id
-        const user = await this.repository.createUser(userEntity)
+
+        const user = await this.repository.createUser({
+            name: validName.getValue(),
+            email: validEmail.getValue(),
+            password: hashedPassword
+        })
         return user
     }
 }

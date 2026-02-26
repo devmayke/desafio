@@ -12,10 +12,21 @@ export class UpdateUserService implements IService<User | null> {
     }
     async execute(data: any): Promise<User | null> {
         const { id, name, email, password } = data
+
+        // 1. Validate raw inputs
+        const validName = new Name(name)
+        const validEmail = new Email(email)
         const validPassword = new Password(password)
+
+        // 2. Hash password
         const hashedPassword = await new HashService().hash(validPassword.getValue())
-        const userEntity = new UserEntity(id, new Name(name), new Email(email), new Password(hashedPassword)) as User
-        const user = await this.repository.updateUser(id, userEntity)
+
+        // 3. Update only necessary fields
+        const user = await this.repository.updateUser(Number(id), {
+            name: validName.getValue(),
+            email: validEmail.getValue(),
+            password: hashedPassword
+        })
         return user
     }
 }
