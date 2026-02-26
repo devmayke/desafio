@@ -22,39 +22,52 @@ Este é um projeto full-stack que apresenta um emoji interativo que reage ao hum
 ## 🛠 Escolhas de Arquitetura
 
 1.  **Service Layer Pattern (Backend)**: Toda a lógica de negócio foi isolada em serviços (`services`), facilitando a manutenção e a criação de testes unitários independentes.
-2.  **Factory Pattern**: Utilizamos fábricas para instanciar as rotas e injetar dependências, promovendo um código desacoplado.
+2.  **Factory Pattern**: Utilizei fábricas, Composition Root,  para instanciar as rotas e injetar dependências, promovendo um código desacoplado.
 3.  **Estado Unificado (Frontend)**: O `uiStore` centraliza a "felicidade" (0-100%) e o humor, permitindo que múltiplos componentes (`App.vue`, `MoodIndicator`, `DynamicEmoji`) reajam sincronizadamente à mesma fonte de verdade.
 4.  **Animações Coordenadas**: O sistema de transição de humor é dividido entre rotas, mas sincronizado via coordenadas de animação (ex: o emoji pula em uma página e cai na outra na mesma posição vertical), criando uma ilusão de continuidade.
-5.  **UX Humorada**: Implementamos mensagens engraçadas ("Calma abestado!") e regressão de felicidade ao tentar fechar as piadas precocemente, incentivando a interação completa.
+5.  **UX Humorada**: Implementei mensagens engraçadas ("Calma abestado!") e regressão de felicidade ao tentar fechar as piadas precocemente, incentivando a interação completa.
 
 ## ⏱ Estimativa de Implementação
 
-Com base na complexidade das animações, sistema de testes e refinamentos visuais, a estimativa detalhada é:
 
 | Módulo | Atividade | Tempo Estimado |
 | :--- | :--- | :--- |
-| **Backend** | Setup, API de Usuários/Login e Joke Service | 6h |
-| **Auth** | Implementação de JWT e Middlewares de Segurança | 2h |
-| **Frontend** | Setup Vue, Router, Pinia e Base Vuetify | 4h |
-| **Emoji Core** | SVG Dinâmico, Interpolação de Sorriso e Estados | 6h |
-| **Animações** | Keyframes complexos (Pulo, Queda, Piscar) | 6h |
-| **Mood System** | Lógica de progressão, cores e auto-ciclo | 4h |
-| **Refinamentos** | Feedback engraçado, transições de página e UI | 4h |
-| **Testes** | Cobertura de testes unitários no backend | 4h |
-| **Total** | | **36 horas** |
+| **Backend** | Setup, API de Usuários/Login e Joke Service | 2h |
+|| **Frontend** | Setup Vue, Router, Pinia e Base Vuetify | 4h |
+| **Testes** | Cobertura de testes unitários no backend | 1h |
+| **Total** | | **7 horas** |
+
+
+**Tempo total real: em torno de 10h**
+
+
 
 ## 📦 Como Executar
 
 ### Pré-requisitos
 - Docker & Docker Compose
 
-### Comandos
+
+### Comandos'
+
+Forma principal:
+   ```bash
+    docker run  devmayke/desafio:1.0.0
+   ```
+Acessar o link https://desafio.devmayke.com
+
+
+Outras formas:   
+
 1. Clone o repositório e acesse a pasta do projeto.
 2. Inicie tudo com apenas um comando:
    ```bash
    docker-compose up -d --build
    ```
 3. O frontend estará disponível em `http://localhost` e o backend em `http://localhost:3000`.
+
+
+
 
 ### 🔐 Credenciais Padrão
 O sistema já vem pré-configurado com um usuário de teste (via seeds):
@@ -66,3 +79,17 @@ Para rodar os testes unitários do backend (dentro do container ou local):
 ```bash
 npm test
 ```
+
+## Sobre as decisões técnicas
+
+1. **Backend**: 
+   -  Implementei com node.js e  express por já ter familiaridade com o framework e por ser uma escolha comum para projetos em node.js.
+   -  Utilizei typescript para garantir a segurança e a manutenibilidade do código.
+   -  Utilizei prisma para o gerenciamento do banco de dados por dar mais segurança, facilidade de criação, regeneração e mudança de banco de dados, geração demigrations, etc.
+
+   **Uso de IA**: Utilizei IA para auxiliar na criação de testes unitários e de integração e de partes do código(auto complete), principalmente com VUE, tecnologia que eu nunca tinha trabalhado antes, mas sempre revisando e adaptando o código gerado para garantir a qualidade e a segurança do código.
+
+   ## Considerações finais
+   - O projeto foi desenvolvido com o intuito de demonstrar conhecimento em diversas tecnologias e boas práticas de desenvolvimento de software, embora esteja longe do rigor e cuidado que eu teria em um projeto real. A intenção foi demonstrar capacidade de entrega com qualidade, considerando o tempo de entrega. Desacoplei bastante o código, utilizei cos conceitos clássicos/tradicionais de se trabalhar em camadas, criei testes, utilizei boas práticas de desenvolvimento de software, etc...mas ainda haveria muito a ser feito para chegar no nível de qualidade que eu gostaria. Poderia ir bem mais afundo, usando DDD e estruturas de pastas e arquivos mais organizadas, mais orientadas a domínio, mas seria desnecessário para o escopo do desafio.
+   
+   

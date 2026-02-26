@@ -33,6 +33,7 @@ export class AuthMiddleware {
             return res.status(401).json({ error: 'Token invalid' });
         }
 
+        req.body = req.body ?? {};
         req.body.userId = decoded.id;
         return next();
     };

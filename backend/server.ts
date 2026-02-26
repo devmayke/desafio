@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import Express from 'express'
 import cors from 'cors'
 import { MakePokerFaceRouter } from './joke/factory/MakePokerFaceRouter'
@@ -15,10 +16,14 @@ class Server {
         this.app = Express()
         this.app.use(cors())
         this.app.use(Express.json())
+        this.routes()
+    }
+
+    public getApp(): Express.Application {
+        return this.app
     }
 
     public start(port: number): void {
-        this.routes()
         this.listen(port)
     }
 
