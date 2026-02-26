@@ -15,6 +15,7 @@ const handleGlobalClick = () => {
 onMounted(() => {
   // Ensure mood is set to sad and triggers background finish
   uiStore.setMood('sad');
+  uiStore.setPercentage(0);
 });
 </script>
 
@@ -22,7 +23,7 @@ onMounted(() => {
   <v-container class="fill-height pa-0" fluid style="overflow: hidden" @click="handleGlobalClick">
     <v-row align="center" justify="center" class="ma-0 fill-height">
       <v-col cols="12" class="text-center">
-        <h1 class="text-h4 mb-8" style="color: white">Triste...</h1>
+        <h1 class="text-h4 mb-8" style="color: white">Ah...fiquei triste</h1>
         <DynamicEmoji :expression="uiStore.mood" :animation="anim" size="300" />
       </v-col>
     </v-row>

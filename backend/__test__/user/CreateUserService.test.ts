@@ -32,6 +32,7 @@ describe('CreateUserService', () => {
 
         const mockCreatedUser = {
             id: 1,
+            uuid: 'some-uuid',
             name: 'John Doe',
             email: 'john@example.com',
             password: mockHashedPassword,

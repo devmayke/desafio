@@ -14,8 +14,10 @@ export class LoginService implements IService<{ user: User, token: string } | nu
         if (!isPasswordValid) return null
 
         const token = new JWTService().generateToken({ id: user.id, email: user.email })
-        user.password = null
 
-        return { user, token }
+        const userWithoutPassword = { ...user };
+        userWithoutPassword.password = null;
+
+        return { user: userWithoutPassword as User, token }
     }
-    }
+}

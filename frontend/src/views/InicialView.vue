@@ -17,13 +17,23 @@ const handleGlobalClick = async (event: MouseEvent) => {
   anim.value = 'shake';
   uiStore.setMood('mid-sad');
   
+  // Granular progression (Total 1.2s to match the route push)
+  setTimeout(() => uiStore.setPercentage(40), 200);
+  setTimeout(() => uiStore.setPercentage(35), 400);
+  setTimeout(() => uiStore.setPercentage(30), 600);
+  
   // End shake and start jump
   setTimeout(() => {
     anim.value = 'jump';
+    uiStore.setPercentage(20);
   }, 800);
 
-  // Switch route after jump animation (0.4s jump starts at 800ms)
+  setTimeout(() => uiStore.setPercentage(10), 1000);
+  setTimeout(() => uiStore.setPercentage(5), 1100);
+
+  // Switch route after jump animation
   setTimeout(() => {
+    uiStore.setPercentage(0);
     router.push('/triste');
   }, 1200);
 };
@@ -33,11 +43,8 @@ const handleGlobalClick = async (event: MouseEvent) => {
   <v-container class="fill-height pa-0" fluid @click="handleGlobalClick" style="overflow: hidden">
     <v-row align="center" justify="center" class="ma-0 fill-height">
       <v-col cols="12" class="text-center">
-        <h1 class="text-h4 mb-8">Bem-vindo!</h1>
         <DynamicEmoji :expression="uiStore.mood" :animation="anim" size="300" />
-        <p class="mt-8 text-body-1 text-grey-darken-1">
-          Estamos felizes em ver você por aqui.
-        </p>
+      
       </v-col>
     </v-row>
   </v-container>

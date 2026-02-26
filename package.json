@@ -38,5 +38,8 @@
     "prisma": "^7.4.1",
     "ts-jest": "^29.4.6",
     "ts-node-dev": "^2.0.0"
+  },
+  "prisma": {
+    "seed": "ts-node prisma/seed.ts"
   }
 }

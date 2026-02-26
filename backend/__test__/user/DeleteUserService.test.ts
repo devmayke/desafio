@@ -21,6 +21,7 @@ describe('DeleteUserService', () => {
         const userId = 1;
         const mockDeletedUser = {
             id: userId,
+            uuid: 'some-uuid',
             name: 'John Doe',
             email: 'john@example.com',
             password: 'hashedPassword123',

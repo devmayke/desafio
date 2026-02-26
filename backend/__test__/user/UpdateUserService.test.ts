@@ -27,6 +27,7 @@ describe('UpdateUserService', () => {
 
         const mockUpdatedUser = {
             id: 1,
+            uuid: 'some-uuid',
             name: 'John Updated',
             email: 'john.updated@example.com',
             password: 'newpassword123',

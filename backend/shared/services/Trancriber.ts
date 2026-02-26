@@ -1,6 +1,7 @@
 
 export async function Translator(t: string): Promise<string> {
-   const response = await fetch("http://localhost:5000/translate", {
+   const translatorUrl = process.env.TRANSLATOR_URL || "http://localhost:5000";
+   const response = await fetch(`${translatorUrl}/translate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

@@ -15,10 +15,9 @@ export class UserRepository implements IUserRepository {
     async createUser(data: any): Promise<User> {
         if (!this.db) {
             throw new Error("Database connection not provided");
-        }
-        // Remove id if it's 0 or null to let Prisma handle autoincrement
-        const { id, ...createData } = data;
-        const user = await this.db.user.create({ data: createData });
+        }  
+       
+        const user = await this.db.user.create({ data});
         return user
     }
     async updateUser(id: number, data: any): Promise<User> {

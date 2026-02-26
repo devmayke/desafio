@@ -1,63 +1,134 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { useAuthStore } from '../stores/auth';
 import { useRouter } from 'vue-router';
 
 const authStore = useAuthStore();
 const router = useRouter();
 
+const name = ref('');
 const email = ref('');
 const password = ref('');
 const loading = ref(false);
 const errorMessage = ref('');
+const isRegisterMode = ref(false);
 
-const handleLogin = async () => {
+const isPasswordValid = computed(() => password.value.length >= 8);
+
+const handleSubmit = async () => {
+  if (isRegisterMode.value && !isPasswordValid.value) {
+    errorMessage.value = 'A senha deve ter no mínimo 8 caracteres';
+    return;
+  }
+
   loading.value = true;
   errorMessage.value = '';
   try {
-    const success = await authStore.login(email.value, password.value);
+    let success = false;
+    if (isRegisterMode.value) {
+      success = await authStore.register(name.value, email.value, password.value);
+    } else {
+      success = await authStore.login(email.value, password.value);
+    }
+
     if (success) {
       router.push('/inicial');
     }
   } catch (error: any) {
-    errorMessage.value = 'Email ou senha inválidos';
+    errorMessage.value = error.response?.data?.error || 'Erro ao processar solicitação';
   } finally {
     loading.value = false;
   }
 };
+
+const toggleMode = () => {
+  isRegisterMode.value = !isRegisterMode.value;
+  errorMessage.value = '';
+};
 </script>
 
 <template>
-  <v-container class="fill-height" fluid>
-    <v-row align="center" justify="center">
-      <v-col cols="12" sm="8" md="4">
-        <v-card class="elevation-12">
-          <v-toolbar color="primary" dark flat>
-            <v-toolbar-title>Login</v-toolbar-title>
+  <v-container class="fill-height login-view" fluid>
+    <v-row align="center" justify="center" class="ma-0">
+      <v-col cols="12" sm="8" md="4" lg="3">
+        <v-card class="elevation-24 rounded-xl overflow-hidden auth-card">
+          <v-toolbar color="primary" class="px-4">
+            <v-icon icon="mdi-account-circle" class="mr-2"></v-icon>
+            <v-toolbar-title class="font-weight-bold">
+              {{ isRegisterMode ? 'Criar Conta' : 'Acessar Sistema' }}
+            </v-toolbar-title>
           </v-toolbar>
-          <v-card-text>
-            <v-form @submit.prevent="handleLogin">
+          
+          <v-card-text class="pa-8">
+            <v-form @submit.prevent="handleSubmit">
+              <v-expand-transition>
+                <v-text-field
+                  v-if="isRegisterMode"
+                  label="Nome Completo"
+                  v-model="name"
+                  prepend-inner-icon="mdi-badge-account"
+                  variant="outlined"
+                  class="mb-2"
+                  required
+                ></v-text-field>
+              </v-expand-transition>
+
               <v-text-field
-                label="Email"
+                label="E-mail"
                 v-model="email"
-                prepend-icon="mdi-account"
+                prepend-inner-icon="mdi-email-outline"
                 type="email"
+                variant="outlined"
+                class="mb-2"
                 required
               ></v-text-field>
+
               <v-text-field
                 label="Senha"
                 v-model="password"
-                prepend-icon="mdi-lock"
+                prepend-inner-icon="mdi-lock-outline"
                 type="password"
+                variant="outlined"
+                class="mb-2"
+                :error-messages="isRegisterMode && password && !isPasswordValid ? ['Mínimo 8 caracteres'] : []"
                 required
               ></v-text-field>
-              <v-alert v-if="errorMessage" type="error" class="mb-4">
+
+              <v-alert
+                v-if="errorMessage"
+                type="error"
+                variant="tonal"
+                class="mb-6 rounded-lg text-caption"
+                density="compact"
+              >
                 {{ errorMessage }}
               </v-alert>
-              <v-card-actions>
-                <v-spacer></v-spacer>
-                <v-btn type="submit" color="primary" :loading="loading">Entrar</v-btn>
-              </v-card-actions>
+
+              <v-btn
+                type="submit"
+                color="primary"
+                size="x-large"
+                block
+                class="mb-4 font-weight-bold rounded-lg"
+                :loading="loading"
+                elevation="4"
+              >
+                {{ isRegisterMode ? 'Registrar' : 'Entrar' }}
+              </v-btn>
+
+              <div class="text-center mt-4">
+                <span class="text-body-2 text-grey-darken-1">
+                  {{ isRegisterMode ? 'Já tem uma conta?' : 'Não tem uma conta?' }}
+                </span>
+                <v-btn
+                  variant="text"
+                  color="primary"
+                  class="px-2 font-weight-bold"
+                  @click="toggleMode"
+                >
+                  {{ isRegisterMode ? 'Fazer Login' : 'Cadastre-se' }}
+                </v-btn>
+              </div>
             </v-form>
           </v-card-text>
         </v-card>
@@ -65,3 +136,18 @@ const handleLogin = async () => {
     </v-row>
   </v-container>
 </template>
+
+<style scoped>
+.login-view {
+  /* Semi-transparent overlay if color is very bright */
+  background: rgba(0,0,0,0.05);
+}
+
+.auth-card {
+  transition: all 0.3s ease;
+}
+
+.auth-card:hover {
+  transform: translateY(-5px);
+}
+</style>

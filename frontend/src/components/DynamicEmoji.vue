@@ -13,16 +13,23 @@ const props = withDefaults(defineProps<Props>(), {
   animation: null,
 });
 
-// Mouth paths for different expressions
-const mouthPaths = {
-  neutral: "M 30 70 Q 50 70 70 70",
-  happy: "M 30 65 Q 50 85 70 65",
-  'mid-sad': "M 30 72 Q 50 63 70 72",
-  sad: "M 30 75 Q 50 55 70 75",
-  'poker-face': "M 30 70 L 70 70",
-};
+import { useUIStore } from '../stores/ui';
+const uiStore = useUIStore();
 
-const currentMouthPath = computed(() => mouthPaths[props.expression]);
+const currentMouthPath = computed(() => {
+  if (props.expression === 'poker-face') return "M 30 70 L 70 70";
+  
+  const p = uiStore.percentage;
+  // Dynamic path calculation:
+  // Sad (0%): M 30 75 Q 50 55 70 75
+  // Neutral (50%): M 30 70 Q 50 70 70 70
+  // Happy (100%): M 30 65 Q 50 85 70 65
+  
+  const y = 75 - (p / 10);
+  const qy = 55 + (p * 0.3);
+  
+  return `M 30 ${y} Q 50 ${qy} 70 ${y}`;
+});
 </script>
 
 <template>
@@ -36,8 +43,8 @@ const currentMouthPath = computed(() => mouthPaths[props.expression]);
       <circle cx="50" cy="50" r="45" fill="#FFD93D" stroke="#000" stroke-width="2" />
       
       <!-- Eyes -->
-      <circle cx="35" cy="40" r="5" fill="#000" />
-      <circle cx="65" cy="40" r="5" fill="#000" />
+      <ellipse cx="35" cy="40" rx="5" ry="5" fill="#000" class="eye eye-left" />
+      <ellipse cx="65" cy="40" rx="5" ry="5" fill="#000" class="eye eye-right" />
       
       <!-- Mouth with transition -->
       <path 
@@ -103,5 +110,17 @@ const currentMouthPath = computed(() => mouthPaths[props.expression]);
   80% { transform: translateY(0) scaleY(0.8) scaleX(1.2); }
   92% { transform: translateY(-10px) scaleY(1.1) scaleX(0.9); }
   100% { transform: translateY(0) scale(1); }
+}
+
+.eye {
+  animation: blink 6s infinite;
+}
+
+.eye-left { transform-origin: 35px 40px; }
+.eye-right { transform-origin: 65px 40px; }
+
+@keyframes blink {
+  0%, 94%, 98%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
 }
 </style>

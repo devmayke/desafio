@@ -4,6 +4,7 @@ import LoginView from '../views/LoginView.vue'
 import InicialView from '../views/InicialView.vue'
 import TristeView from '../views/TristeView.vue'
 import PokerFaceView from '../views/PokerFaceView.vue'
+import FelizView from '../views/FelizView.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -29,6 +30,12 @@ const router = createRouter({
             path: '/poker-face',
             name: 'poker-face',
             component: PokerFaceView,
+            meta: { requiresAuth: true },
+        },
+        {
+            path: '/feliz',
+            name: 'feliz',
+            component: FelizView,
             meta: { requiresAuth: true },
         },
     ],

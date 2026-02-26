@@ -12,7 +12,8 @@ export const useAuthStore = defineStore('auth', {
     actions: {
         async login(email: string, password: string) {
             try {
-                const response = await axios.post('http://localhost:3000/api/login', {
+                const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+                const response = await axios.post(`${apiUrl}/login`, {
                     email,
                     password,
                 });
@@ -25,6 +26,20 @@ export const useAuthStore = defineStore('auth', {
                 return true;
             } catch (error: any) {
                 console.error('Login error:', error);
+                throw error;
+            }
+        },
+        async register(name: string, email: string, password: string) {
+            try {
+                const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+                await axios.post(`${apiUrl}/user`, {
+                    name,
+                    email,
+                    password,
+                });
+                return await this.login(email, password);
+            } catch (error: any) {
+                console.error('Registration error:', error);
                 throw error;
             }
         },

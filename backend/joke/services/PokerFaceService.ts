@@ -9,10 +9,13 @@ export class PokerFaceService implements IService<string> {
     async execute(): Promise<string> {
         console.log("Executando serviço de piada...")
 
-        let joke  = await getJoke()
-        joke = joke.joke
-  
-        return await Translator(joke)
+        if (!this.repository) {
+            throw new Error("Joke repository not provided");
+        }
+
+        const jokeData = await this.repository.getJoke();
+        const jokeContent = jokeData.joke;
+
+        return await Translator(jokeContent);
     }
 }
-    

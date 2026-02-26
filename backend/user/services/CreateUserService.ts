@@ -6,7 +6,6 @@ import { Name } from '../value-objects/Name';
 import { Email } from '../value-objects/Email';
 import { Password } from '../value-objects/Password';
 
-import bcrypt from "bcrypt"
 import { HashService } from '../../shared/HashService';
 
 export class UserService implements IService<User | null> {
@@ -14,8 +13,13 @@ export class UserService implements IService<User | null> {
     }
     async execute(data: any): Promise<User | null> {
         const { name, email, password } = data
+        const existingUser = await this.repository.findUser({ email })
+        if (existingUser) {
+            throw new Error("User with this email already exists")
+        }
         const hashedPassword = await new HashService().hash(password)
         const userEntity = new UserEntity(0, new Name(name), new Email(email), new Password(hashedPassword))
+        delete userEntity.id
         const user = await this.repository.createUser(userEntity)
         return user
     }

@@ -17,9 +17,9 @@ export class CreateUserController implements IController {
                 return response.status(404).json({ error: 'User not found' })
             }
             return response.json(user)
-        } catch (error) {
+        } catch (error:any) {
             console.error('Error in UserController:', error)
-            return response.status(500).json({ error: 'Erro ao obter a piada' })
+            return response.status(500).json({ error: error?.message || 'Internal Server Error' })
         }
     }
 }   
